@@ -1,66 +1,78 @@
-/*
- * MIT License
+/**
+ * @file main.c
+ * @brief Menu principal du programme de démonstration du SDK MO5.
  *
- * Copyright (c) 2025 Thierry Le Got
+ * Chaque démo est lancée depuis ce menu.
+ * Appuyer sur X dans une démo pour revenir ici.
+ * Le programme tourne en boucle infinie (pas de quitter).
  *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
- * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in all
- * copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- * SOFTWARE.
+ * SPDX-License-Identifier: MIT
+ * Copyright (c) 2026 Thierry Le Got
  */
 
-#include <cmoc.h>
-#include <mo5_defs.h>
-#include <mo5_stdio.h>
+#include "mo5_video.h"
+#include "mo5_font6.h"
+#include "mo5_defs.h"
+#include "demo_common.h"
 
-/* ========================================
- * CONSTANTS
- * ======================================== */
+#include "test_video.h"
+#include "test_sprite.h"
+#include "test_sprite_bg.h"
+#include "test_sprite_form.h"
+#include "test_font6.h"
+#include "test_audio.h"
+#include "test_joystick.h"
+#include "test_music.h"
+#include "test_actor_dr.h"
 
-#define MAX_NAME_LENGTH 30
+/* =========================================================================
+ * MENU
+ * ========================================================================= */
 
-/* ========================================
- * MAIN PROGRAM
- * ======================================== */
+static void draw_menu(void)
+{
+    mo5_video_init(COLOR(C_BLACK, C_BLACK));
+
+    mo5_font6_puts(8,   0, "SDK MO5 - DEMOS", C_YELLOW);
+    mo5_font6_puts(0,  20, "1 - VIDEO     PALETTE 16 COULEURS", C_CYAN);
+    mo5_font6_puts(0,  36, "2 - ACTOR DR  DIRTY RECTANGLE",     C_CYAN);
+    mo5_font6_puts(0,  52, "3 - SPRITE BG FOND COLORE",         C_CYAN);
+    mo5_font6_puts(0,  68, "4 - SPRITE    FORM MONOCHROME",     C_CYAN);
+    mo5_font6_puts(0,  84, "5 - FONT6     TEXTE GRAPHIQUE",     C_CYAN);
+    mo5_font6_puts(0, 100, "6 - AUDIO     BUZZER ET BEEPS",     C_CYAN);
+    mo5_font6_puts(0, 116, "7 - JOYSTICK  PLAYER ET BULLETS",   C_CYAN);
+    mo5_font6_puts(0, 132, "8 - MUSIC     LA MARSEILLAISE",     C_CYAN);
+
+    mo5_font6_puts(0, 160, "CHOISIR 1 A 8", C_WHITE);
+    mo5_font6_puts(0, 176, "X DANS UNE DEMO = RETOUR MENU", C_GRAY);
+}
+
+/* =========================================================================
+ * MAIN
+ * ========================================================================= */
 
 int main(void)
 {
-    char name[MAX_NAME_LENGTH + 1];  // +1 for null terminator
+    char key;
 
-    // Infinite loop to greet multiple people
     while (1) {
-        // Clear screen for clean display
-        clrscr();
-        memset(name, 0, MAX_NAME_LENGTH + 1);
-        // Display welcome prompt
-        fputs("What is your first name?\r\n");
+        draw_menu();
 
-        // Read user input
-        int size = fgets(name, MAX_NAME_LENGTH);
-        fputs("\r\n");
+        key = 0;
+        while (key < '1' || key > '8') {
+            key = mo5_getchar();
+        }
 
-        // Display personalized greeting
-        fputs("Hello "); fputs(name); fputs("!\r\n");
 
-        // Wait for 'Y' key before next iteration
-        fputs("\r\n");
-        fputs("Press Y to continue...");
-        mo5_wait_key('Y');
+        if      (key == '1') demo_video();
+        else if (key == '2') demo_actor_dr();
+        else if (key == '3') demo_sprite_bg();
+        else if (key == '4') demo_sprite_form();
+        else if (key == '5') demo_font6();
+        else if (key == '6') demo_audio();
+        else if (key == '7') demo_joystick();
+        else if (key == '8') demo_music();
     }
 
     return 0;
 }
-

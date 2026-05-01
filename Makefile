@@ -2,7 +2,7 @@
 # Projet Thomson MO5 - Build & SDK Management
 # ==========================================================
 
-PROGRAM      := MYAPP
+PROGRAM      := SDKDEMO
 
 # Version du SDK compatible avec ce projet (format MAJEUR.MINEUR.x)
 SDK_COMPAT_VERSION := 1.3
@@ -47,8 +47,15 @@ CONVERT_OPTS ?=
 
 # Fichiers sources du projet
 # A compléter avec vos .c et .h
-PROJ_SRC     := $(SRC_DIR)/main.c
-PROJ_HDR     := 
+PROJ_SRC     := $(SRC_DIR)/main.c $(SRC_DIR)/demo_common.c $(SRC_DIR)/test_actor_dr.c \
+				$(SRC_DIR)/test_audio.c $(SRC_DIR)/test_font6.c $(SRC_DIR)/test_joystick.c \
+				$(SRC_DIR)/test_sprite_bg.c $(SRC_DIR)/test_sprite_form.c $(SRC_DIR)/test_sprite.c \
+				$(SRC_DIR)/test_video.c $(SRC_DIR)/test_music.c
+PROJ_HDR     := $(INCLUDE_DIR)/assets/player.h $(INCLUDE_DIR)/assets/bullet_player.h \
+                $(INCLUDE_DIR)/demo_common.h $(INCLUDE_DIR)/test_actor_dr.h $(INCLUDE_DIR)/test_audio.h \
+				$(INCLUDE_DIR)/test_font6.h $(INCLUDE_DIR)/test_joystick.h $(INCLUDE_DIR)/test_sprite_bg.h \
+				$(INCLUDE_DIR)/test_sprite_form.h $(INCLUDE_DIR)/test_sprite.h $(INCLUDE_DIR)/test_video.h \
+				$(INCLUDE_DIR)/test_music.h
 
 # ==========================================================
 # TARGETS
